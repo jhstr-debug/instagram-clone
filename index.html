@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instaclone</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">Insta<span>clone</span></div>
+        <nav class="nav">
+            <button class="nav-item active" onclick="setTab('home', this)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" onclick="setTab('explore', this)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <span>Explore</span>
+            </button>
+            <button class="nav-item" onclick="setTab('saved', this)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+                </svg>
+                <span>Saved</span>
+            </button>
+            <button class="nav-item" onclick="setTab('notifications', this)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 01-3.46 0" />
+                </svg>
+                <span>Notifications</span>
+                <span class="notif-badge" id="notifBadge" style="display:none"></span>
+            </button>
+            <button class="nav-item" onclick="setTab('messages', this)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                </svg>
+                <span>Messages</span>
+            </button>
+            <button class="nav-item" onclick="setTab('profile', this)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>Profile</span>
+            </button>
+        </nav>
+        <button class="new-post-btn" onclick="openCreateModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>New Post</span>
+        </button>
+    </aside>
+
+    <!-- AUTH OVERLAY -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <!-- LOGIN -->
+            <div id="loginFormBox">
+                <h2 class="login-title">Welcome Back</h2>
+                <div id="loginError" class="form-error" style="display:none"></div>
+                <form class="login-form" id="loginForm">
+                    <input type="text" id="loginUsername" placeholder="Username" class="login-input" required>
+                    <input type="password" id="loginPassword" placeholder="Password" class="login-input" required>
+                    <button type="submit" class="login-btn" id="loginSubmitBtn">Log In</button>
+                </form>
+                <p class="login-footer">Don't have an account? <span onclick="showSignup()">Sign up</span></p>
+            </div>
+            <!-- SIGNUP -->
+            <div id="signupFormBox" style="display:none;">
+                <h2 class="login-title">Create Account</h2>
+                <div id="signupError" class="form-error" style="display:none"></div>
+                <form class="login-form" id="signupForm">
+                    <input type="text" id="signupUsername" placeholder="Username" class="login-input" required>
+                    <input type="text" id="signupFullName" placeholder="Full Name" class="login-input">
+                    <input type="email" id="signupEmail" placeholder="Email" class="login-input" required>
+                    <input type="password" id="signupPassword" placeholder="Password" class="login-input" required>
+                    <button type="submit" class="login-btn" id="signupSubmitBtn">Sign Up</button>
+                </form>
+                <p class="login-footer">Already have an account? <span onclick="showLogin()">Log in</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <main class="main">
+        <div class="feed-area" id="feedArea">
+
+            <!-- STORIES -->
+            <div class="stories" id="storiesRow">
+                <div class="story" onclick="openStoryUpload()">
+                    <div class="story-ring add-story">
+                        <div class="story-avatar" style="font-size:26px;">+</div>
+                    </div>
+                    <span class="story-name">Your story</span>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT -->
+            <div id="tabContent"></div>
+        </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+        <div class="profile-card" id="profileCard">
+            <div class="profile-card-avatar" id="profileCardAvatar">Y</div>
+            <div>
+                <div class="profile-card-name" id="profileCardName">you</div>
+                <div class="profile-card-sub">Your Account</div>
+            </div>
+            <button class="switch-btn" onclick="logout()">Logout</button>
+        </div>
+        <div class="suggestions-title">Suggestions <span class="see-all">See All</span></div>
+        <div id="suggestionsList"></div>
+    </aside>
+
+    <!-- CREATE / EDIT POST MODAL -->
+    <div class="modal-overlay" id="postModal" onclick="handleOverlayClick(event, 'postModal')">
+        <div class="modal">
+            <div class="modal-title" id="modalTitle">Create Post</div>
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('postFileInput').click()">
+                <input type="file" id="postFileInput" accept="image/*,video/*" style="display:none" onchange="handlePostFileSelect(event)">
+                <div class="upload-preview-wrap" id="postPreviewWrap">
+                    <div class="upload-placeholder" id="postPlaceholder">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        <p>Click to browse your files</p>
+                        <span>JPG, PNG, GIF, MP4 supported</span>
+                    </div>
+                    <img id="postImagePreview" style="display:none;max-width:100%;max-height:260px;border-radius:10px;object-fit:contain;" alt="preview">
+                    <video id="postVideoPreview" style="display:none;max-width:100%;max-height:260px;border-radius:10px;" controls></video>
+                </div>
+                <button class="change-file-btn" id="postChangeBtn" style="display:none" onclick="event.stopPropagation();document.getElementById('postFileInput').click()">Change file</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Caption</label>
+                <textarea class="form-textarea" id="captionInput" placeholder="Write a caption…"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Location</label>
+                <input class="form-input" id="locationInput" placeholder="Add location">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('postModal')">Cancel</button>
+                <button class="btn-submit" id="submitBtn" onclick="submitPost()">Share</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STORY UPLOAD MODAL -->
+    <div class="modal-overlay" id="storyModal" onclick="handleOverlayClick(event, 'storyModal')">
+        <div class="modal">
+            <div class="modal-title">Add Story</div>
+            <div class="upload-zone" id="storyUploadZone" onclick="document.getElementById('storyFileInput').click()">
+                <input type="file" id="storyFileInput" accept="image/*,video/*" style="display:none" onchange="handleStoryFileSelect(event)">
+                <div class="upload-preview-wrap" id="storyPreviewWrap">
+                    <div class="upload-placeholder" id="storyPlaceholder">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        <p>Click to browse your files</p>
+                        <span>JPG, PNG, GIF, MP4 supported</span>
+                    </div>
+                    <img id="storyImagePreview" style="display:none;max-width:100%;max-height:260px;border-radius:10px;object-fit:contain;" alt="preview">
+                    <video id="storyVideoPreview" style="display:none;max-width:100%;max-height:260px;border-radius:10px;" controls></video>
+                </div>
+                <button class="change-file-btn" id="storyChangeBtn" style="display:none" onclick="event.stopPropagation();document.getElementById('storyFileInput').click()">Change file</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Caption (optional)</label>
+                <input class="form-input" id="storyCaptionInput" placeholder="Add a caption…">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('storyModal')">Cancel</button>
+                <button class="btn-submit" onclick="submitStory()">Post Story</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STORY VIEWER -->
+    <div class="modal-overlay" id="storyViewer" onclick="closeModal('storyViewer')" style="z-index:9000">
+        <div class="story-view-box" onclick="event.stopPropagation()">
+            <div class="story-view-header">
+                <div class="story-view-avatar" id="storyViewAvatar"></div>
+                <span id="storyViewUser"></span>
+                <span id="storyViewTime" style="margin-left:auto;font-size:11px;color:var(--muted)"></span>
+                <button onclick="closeModal('storyViewer')"
+                    style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px;margin-left:10px">✕</button>
+            </div>
+            <div class="story-view-content" id="storyViewContent"></div>
+            <div id="storyViewCaption" style="padding:12px 16px;font-size:14px;color:var(--text)"></div>
+        </div>
+    </div>
+
+    <!-- COMMENTS MODAL -->
+    <div class="modal-overlay" id="commentsModal" onclick="handleOverlayClick(event, 'commentsModal')">
+        <div class="modal" style="max-height:80vh;display:flex;flex-direction:column;">
+            <div class="modal-title">Comments</div>
+            <div id="commentsList" style="overflow-y:auto;flex:1;margin-bottom:12px"></div>
+            <div class="comment-input-wrap" style="border-top:1px solid var(--border);padding-top:12px">
+                <input class="comment-input" id="modalCommentInput" placeholder="Add a comment…"
+                    oninput="toggleModalPostBtn()">
+                <button class="comment-post-btn" id="modalPostBtn" onclick="submitModalComment()">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MESSAGES MODAL -->
+    <div class="modal-overlay" id="msgModal" onclick="handleOverlayClick(event, 'msgModal')">
+        <div class="modal" style="max-height:80vh;display:flex;flex-direction:column;">
+            <div class="modal-title" id="msgModalTitle">Messages</div>
+            <div id="msgList"
+                style="overflow-y:auto;flex:1;margin-bottom:12px;display:flex;flex-direction:column;gap:8px"></div>
+            <div class="comment-input-wrap" style="border-top:1px solid var(--border);padding-top:12px">
+                <input class="comment-input" id="msgInput" placeholder="Type a message…">
+                <button class="comment-post-btn active" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
